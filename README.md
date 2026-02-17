@@ -49,6 +49,17 @@ Deploy to testnet:
 npx hardhat run scripts/deploy.ts --network luksoTestnet
 ```
 
+Deploy and override contract owner:
+```bash
+V3_OWNER_ADDRESS=0xYourMultisig npx hardhat run scripts/deploy.ts --network luksoTestnet
+```
+
+The deploy script writes artifacts to:
+- `deployments/v3/latest-<network>.json`
+- `deployments/v3/<network>-<timestamp>.json`
+
+It also prints a `mustaaFullImport` JSON payload that can be pasted into the Mustaa admin Yacht form to auto-fill Web3 contract addresses.
+
 ## Built With
 
 - [Hardhat](https://hardhat.org/) - Development environment
@@ -61,4 +72,3 @@ npx hardhat run scripts/deploy.ts --network luksoTestnet
 MIT
 
 This project uses MIT licensed contracts from OpenZeppelin and Apache-2.0 licensed contracts from LUKSO.
-
